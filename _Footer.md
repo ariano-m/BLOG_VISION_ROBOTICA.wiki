@@ -1,26 +1,28 @@
-# Práctica FOLLOW LINE
+
+![imagen](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/1717de48-b6f3-4a52-96b7-66bb066536d0)
+
 
 ----- 
 
-## Introducción del problema
+# Introducción del problema
 Se trata de un desafío de la plataforma [unibotics](https://unibotics.org/academy/follow_line_newmanager/) que plantea un problema donde un
-coche de F1 debe recorrer un circuito siguiendo una línea roja a partir de técnicas de procesamiento de imagen. Asimismo, la naturaleza del desafío contiene los siguientes requisitos:
-- Recorrido lo más suave posible sin muchas oscilaciones (sin zigs-zags)
-- Tiempo máximo del recorrido entre un minuto y minuto y medio
-- Controladores para el giro y la aceleración
-- Mismo rendimiento en todos los circuitos
+coche de F1 debe recorrer un circuito siguiendo una línea roja a partir de técnicas de procesamiento de imagen. La práctica presenta los siguientes requisitos:
+1. Recorrido lo más suave posible sin muchas oscilaciones (sin zigs-zags)
+2. Tiempo máximo del recorrido entre un minuto y minuto y medio
+3. Controladores para el giro y la aceleración
+4. Mismo rendimiento en todos los circuitos
 
 -----
-## ¿Cómo se va abordar el problema?
-Se tiene como objetivo abordar el problema desde dos puntos de vista. El primero, a partir de una estrategia basada en casos y el otro, a partir de una estrategia basada  en controladores PID. Independientemente de la solución planteada, es necesario aplicar un conjunto de técnicas de procesamiento de imagen para conseguir aislar la línea roja y extraer información para la lógica de la solución. A continuación se muestra un esquema a mano de los objetivos planteados:
+# ¿Cómo se va abordar el problema?
+Se tiene como objetivo abordar el problema desde dos puntos de vista: una estrategia basada en casos y una estrategia basada en controladores PID. Independientemente de la solución planteada, es necesario aplicar un conjunto de técnicas de procesamiento de imagen para conseguir aislar la línea roja y extraer información para la lógica de la solución. A continuación se muestra un esquema de los objetivos planteados:
 
 
 <div align="center">
-<img width="1401" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/32bdcb20-8578-4731-b262-823394d205a1">
+<img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/e19bb415-5bca-45ef-b2d5-33ea7efb7248">
    <div>Esquema de las tareas</div>
 </div> 
 
-## Procesamiento de imagen
+# Procesamiento de imagen
 
 
 Independientemente de las estrategias, hay una fase inicial común a todas las posibles soluciones. Esta fase se trata del procesamiento de la imagen y parte de un conjunto de técnicas que permiten aislar el recorrido del robot. A partir de una vista en formato RGB, se realiza un 
@@ -45,10 +47,7 @@ la imagen HSV. El resultado es una imagen binarizada como la que se muestra abaj
 
 ----------
 
-Una vez obtenida la imagen binarizada, se detectan píxeles sueltos dentro 
-de la "mancha" blanca uniforme. Entonces, se decide realizar una operación de dilatación sobre la imagen para eliminar los
-artefactos descritos. No obstante, otro de los motivos por el que se aplica una técnica de dilatación se encuentra relacionado con 
-la reconstrucción de los contornos. La aplicación de esta técnica se ha llevado a cabo de la misma forma que se realiza en el siguiente [enlace](https://stackoverflow.com/questions/58247563/middle-line-between-2-contour-lines-in-opencv-python):
+En la imagen binarizada se detectan píxeles sueltos dentro de la "mancha" blanca uniforme. Entonces, se decide realizar una operación de dilatación sobre la imagen para eliminar los artefactos descritos. No obstante, otro de los motivos por el que se aplica una técnica de dilatación se encuentra relacionado con la reconstrucción de los contornos. La aplicación de esta técnica se ha llevado a cabo de la misma forma que se realiza en el siguiente [enlace](https://stackoverflow.com/questions/58247563/middle-line-between-2-contour-lines-in-opencv-python):
 
 <div align="center">
     <img src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/fc99d9c8-370b-46b0-adbd-0e19bd7ff336" width="450">
@@ -58,51 +57,49 @@ la reconstrucción de los contornos. La aplicación de esta técnica se ha lleva
 -----
 
 En cuanto a la extracción de información, se va a tratar de obtener un centro de masas por cada _frame_. El centro de masas va a permitir
-obtener un punto de referencia que el coche de fórmula 1 debe tener en cuenta para no perderse por el circuito. Este punto se va a obtener
+obtener un punto de referencia que el fórmula uno deberá seguir para no salirse de la pista. Este punto se va a obtener
 a través de la función _moments_ de _opencv_.
 
 
 <div align="center">
     <img src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/b1efff58-8c47-427f-8fdd-4d31e3962cad" width="450">
-   <div>Imagen con centro de masas</div>
+   <div>Imagen con centro de masas en color rojo</div>
 </div> 
 
 
-## Estrategia por casos
-### Versión 1.0
+# Estrategia por casos
 La primera estrategia que se propone se trata de una lógica por casos. Se plantea un conjunto de diferentes causísticas en base 
 al estado actual del coche: velocidad, rotación o distancia con respecto a la línea. Por cada caso, se realiza una serie de decisiones
 que actuarán sobre los grados de libertad del coche. 
 
-En este escenario, a partir del centro de masas calculado previamente, se generan dos vectores:
-* Vector central: nace desde el inferior central de la imagen y acaba 
-a la altura del centro de masas. Este vector va a servir para situar la posición del coche
-dentro de la figura.
-* Vector masa: vector que parte desde el inferior central de la imagen y termina en el centro
-de masas.
+## Versión 1.0
+Para esta primera versión, se generan dos vectores a partir del centro de masas calculado previamente:
+* Vector central: nace desde el inferior central de la imagen y acaba a la altura del centro de masas. Este vector va a servir para situar la posición del coche dentro de la figura.
+* Vector masa: vector que parte desde el inferior central de la imagen y termina en el centro de masas.
 
 Los dos vectores, que comparten un punto, va a permitir obtener cómo de desviado se encuentra el coche con respecto a la línea.
 Para ello, se calcula el ángulo que forman los dos segmentos con la aplicación de la siguiente expresión:  **θ = cos-1[(a · b)/ (|a| |b|)]**.
-Los casos que se planteaban eran los siguientes:
+Los casos que se planteaban según el ángulo que se formara eran los siguientes:
 - Un ángulo menor de 20º indicaba que el coche estaba correctamente situado.
 - Un ángulo comprendido entre 20º y 35º indicaba que el coche debía ajustar su velocidad y giro debido a que estaría saliéndose de la pista.
 - Un ángulo superior a 35º indicaba que el coche estaba fuera de pista y era necesario tomar decisiones.
 
 Entonces, dada una velocidad angular y lineal constantes, por cada caso, se multiplicaba por un factor para reducir o aumentar los grados de libertad mencionados. 
 
-### Versión 2.0
+## Versión 2.0
 
-En esta segunda versión, se ajusta algún parámetro y se añaden dos causísticas más. Se calcula un vector que une el centro de masas con el punto destino del vector central. La situación ideal es que la norma de dicho vector sea 0 porque significará que el coche se encuentra 
-en la posición correcta. Por tanto, antes de pasar a toma de decisiones por ángulos, se antepone dos casos según el tamaño del vector. Dependiendo de esta, se pasará a los casos de ángulos mencionados anteriormente.
+En esta segunda versión, se ajusta algún parámetro y se añaden dos causísticas más. Se calcula un tercer vector que une el centro de masas con el punto destino del vector central. La situación ideal es que la norma de dicho vector sea 0 porque significará que el coche se encuentra 
+en la posición correcta. Por tanto, antes de pasar a toma de decisiones por ángulos, se antepone dos casos según el tamaño del vector. Dependiendo de esta, se pasará a los casos de ángulos mencionados anteriormente. Los dos nuevos casos se definieron de la siguiente manera:
+- Si la norma arrojaba un valor menor de 95 unidades, el coche estaba bien situado y no hacía falta modificar su estado
+- Si la norma comprendía un rango entre 95 unidades y 120 unidades, indicaba que se estaba desviando  y dependiendo del ángulo se tendría que modificar el estado
+- Si la norma era mayor a 120 unidades, el F1 se encontraba en una curva y era necesario bajar la velocidad y modificar la angular drásticamente.
 ______
 
-### Resultados
-El resultado obtenido es un coche que a muy pequeñas velocidades funciona bien
-pero según se va aumentando la velocidad, el coche presenta muchas oscilaciones hasta el punto de salirse de la pista. 
-Por tanto, se plantea otra estrategia basada en PD.
+## Resultados
+El resultado obtenido fue un coche que a velocidades muy bajas funciona bien pero según se va aumentando la velocidad, el coche presenta muchas oscilaciones hasta el punto de salirse de la pista. Aún así, en una prueba el tiempo que tardó el coche en completar el circuito fue de 5 minutos.
 _____
 
-## Estrategia por controladores PD
+# Estrategia por controladores PD
 La anterior estrategia no generaba buenos resultados, pero ha servido 
 para conseguir una base para la segunda propuesta. Se parte 
 del mismo procesamiento de imagen para la detección de la pista. En cuanto al

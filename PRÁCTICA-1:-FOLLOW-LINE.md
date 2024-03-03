@@ -143,7 +143,7 @@ K<sub>d</sub> fue definido a 0.008.
 
 ## Versión 3.0
 Se ha introducido un controlador PD para regular la velocidad lineal. Este controlador
-se ha inspirado en varias técnicas aportadas por [@SeXde](https://github.com/SeXde) y [jamarma](https://github.com/jamarma) 
+se ha inspirado en varias técnicas aportadas por [@SeXde](https://github.com/SeXde) y [@jamarma](https://github.com/jamarma) 
 para sus respectivas soluciones. Al igual que en el anterior PD, hay que definir un error. En este caso, el error propuesto parte
 de la velocidad angular. Si tenemos una velocidad angular nula significa que el F1
 se encuentra en el centro de la línea y, por tanto, se puede acelerar lo máximo posible. En el caso contrario,

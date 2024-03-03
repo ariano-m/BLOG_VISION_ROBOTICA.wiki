@@ -2,7 +2,7 @@
 ![imagen](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/144686f7-f7bd-43fb-9e7b-253024970e2a)
 
 # Introducción
-Bienvenidos a la wiki "_BLOG_VISION_ROBOTICA_". Se trata de un espacio destinado a la documentación de las diferentes prácticas propuestas
+Bienvenidos a la wiki _BLOG_VISION_ROBOTICA_. Se trata de un espacio destinado a la documentación de las diferentes prácticas propuestas
 para la asignatura de **visión robótica** del **Máster Universitario en Visión Artificial** (MUVA).
 
 # Prácticas

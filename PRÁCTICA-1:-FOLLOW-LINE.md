@@ -174,5 +174,12 @@ de esta lógica, se consiguió recorrer el circuito en 120 segundos.
 | PD | 2.0 | 138 segundos|
 | PD | 3.0 | 120 segundos|
 
+# Conclusión
+A lo largo de este post, se ha ido plasmando las diferentes técnicas y mejoras que se han ido desarrollando. No obstante, hemos visto que el paso más difícil de todos es el ajuste de los parámetros PD. A pesar de que hay métodos para acortar el tiempo de búsqueda, en mi caso, el 80% empleado en esta práctica se ha destinado a dicha tarea. A pesar de todos los esfuerzos realizados, no se ha podido obtener un resultado competente. Hay varias causas que pueden explicar este hecho:
+- Los parámetros no están optimizados.
+- Algún bug que se no se haya detectado.
+- Rendimiento del ordenador. En otro blogs se ha comprobado la ejecución del mismo código en otra máquina y se han obtenido resultados distintos. En mi caso, me es imposible probarlo en otra máquina.
+
+
 
 

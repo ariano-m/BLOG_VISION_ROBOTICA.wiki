@@ -166,13 +166,45 @@ una velocidad máxima. En este caso, dicho máximo se estableció a 8 unidades. 
 de esta lógica, se consiguió recorrer el circuito en 120 segundos.
 
 # Histórico de resultados
-| Estrategia  | versión | Tiempo |
-|:---:|:---:| :---:|
-| casos | 1.0 | sin registro |
-| casos | 2.0 | 300 segundos|
-| PD | 1.0 | 222 segundos|
-| PD | 2.0 | 138 segundos|
-| PD | 3.0 | 120 segundos|
+<div align="center">
+<table>
+  <thead>
+    <tr>
+      <th style="text-align:center;">Estrategia</th>
+      <th style="text-align:center;">versión</th>
+      <th style="text-align:center;">Tiempo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align:center;">casos</td>
+      <td style="text-align:center;">1.0</td>
+      <td style="text-align:center;">sin registro</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">casos</td>
+      <td style="text-align:center;">2.0</td>
+      <td style="text-align:center;">300 segundos</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">PD</td>
+      <td style="text-align:center;">1.0</td>
+      <td style="text-align:center;">222 segundos</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">PD</td>
+      <td style="text-align:center;">2.0</td>
+      <td style="text-align:center;">138 segundos</td>
+    </tr>
+    <tr>
+      <td style="text-align:center;">PD</td>
+      <td style="text-align:center;">3.0</td>
+      <td style="text-align:center;">120 segundos</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 
 # Conclusión
 A lo largo de este post, se ha ido plasmando las diferentes técnicas y mejoras que se han ido desarrollando. No obstante, hemos visto que el paso más difícil de todos es el ajuste de los parámetros PD. A pesar de que hay métodos para acortar el tiempo de búsqueda, en mi caso, el 80% empleado en esta práctica se ha destinado a dicha tarea. A pesar de todos los esfuerzos realizados, no se ha podido obtener un resultado competente. Hay varias causas que pueden explicar este hecho:

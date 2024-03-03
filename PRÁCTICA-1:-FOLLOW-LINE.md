@@ -165,4 +165,14 @@ Por último, se acota la velocidad máxima. Esto se realiza eligiendo el máximo
 una velocidad máxima. En este caso, dicho máximo se estableció a 8 unidades. Tras la implementación
 de esta lógica, se consiguió recorrer el circuito en 120 segundos.
 
+# Histórico de resultados
+| Estrategia  | versión | Tiempo |
+|:---:|:---:| :---:|
+| casos | 1.0 | sin registro |
+| casos | 2.0 | 300 segundos|
+| PD | 1.0 | 222 segundos|
+| PD | 2.0 | 138 segundos|
+| PD | 3.0 | 120 segundos|
+
+
 

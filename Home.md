@@ -6,4 +6,4 @@ Bienvenidos a la wiki "_BLOG_VISION_ROBOTICA_". Se trata de un espacio destinado
 para la asignatura de **visión robótica** del **Máster Universitario en Visión Artificial** (MUVA).
 
 # Prácticas
-1. Follow Line
+1. [Follow Line](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/wiki/PR%C3%81CTICA-1:-FOLLOW-LINE)

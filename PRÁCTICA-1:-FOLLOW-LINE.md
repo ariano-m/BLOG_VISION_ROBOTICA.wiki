@@ -180,6 +180,8 @@ A lo largo de este post, se ha ido plasmando las diferentes técnicas y mejoras 
 - Algún bug que se no se haya detectado.
 - Rendimiento del ordenador. En otro blogs se ha comprobado la ejecución del mismo código en otra máquina y se han obtenido resultados distintos. En mi caso, me es imposible probarlo en otra máquina.
 
+[Enlace vídeo](https://youtu.be/at3UsEPl5wE)
+
 
 
 

@@ -129,59 +129,40 @@ el error.
 _____
 
 ## Versión 1.0
-
-### Controlador PD para la velocidad angular
-
-El error, va a estar definida a partir de la norma de un vector generado por: 
-el punto del centro de masas y el punto central colocado
-a la altura del centro de masas. De esta manera, se plantea que un vector 
-con una norma distinto a 0, es un error. 
-
-El error, va a estar definida a partir de la norma de un vector generado por: 
-el centro de masas y un punto central a la altura del punto 
-anterior. Con estos puntos, se puede generar un vector y obtener su norma.
-Esta norma, servirá de guía para calcular el error. 
-De esta manera, cualquier valor superior a 0, significará que el coche está desviado 
-de la línea y, por tanto, necesitará regular su estado.
-
-Por otro lado, se definen las constantes K<sub>p</sub> y K<sub>d</sub>. Esta
-parte se complica debido al ajuste manual de ambas. Dependiendo de cómo de 
-alta o baja sean sus valores, el coche podrá oscilar mucho o ni siquiera 
-corregir. Hasta aquí, el coche es capaz de realizar una vuelta completa 
-en un tiempo de 222 segundos a 3 unidades de velocidad.
+La primera versión trata sobre la implementación de un controlador PD dedicado a la velocidad angular. El error, va a estar definido a partir de la norma de un vector generado por: el punto del centro de masas y el punto central colocado a la altura del centro de masas. De esta manera, se plantea que un vector con una norma distinto a 0, es un error.  Por otro lado, se definen las constantes K<sub>p</sub> y K<sub>d</sub>, cuyos valores se ajustarán manualmente siguiendo esta [guía](https://es.wikipedia.org/wiki/Controlador_PID#Ajuste_manual).
+No obstante, hay que tener en cuenta cómo de alto o bajo son los valores. El coche podrá oscilar mucho o ni siquiera 
+corregir. Hasta aquí, el coche es capaz de realizar una vuelta completa en un tiempo de 222 segundos a 3 unidades de velocidad.
 
 
 ## Versión 2.0
-En esta actualización se detectó un error en el controlador D, se corregió y se
+En esta actualización se detectó un error en el controlador D, se corrigió y se
 aumentó la velocidad a 5 unidades. El resultado fue exitoso en cuanto a que
 el coche completó una vuelta entera en 138 segundos. No obstante, cabe mencionar
-que el coche casi se va de la pista. K<sub>p</sub> fue definido a 0.0015 y 
+que el coche casi se va de la pista hasta en dos ocasiones. K<sub>p</sub> fue definido a 0.0015 y 
 K<sub>d</sub> fue definido a 0.008.
 
 ## Versión 3.0
 Se ha introducido un controlador PD para regular la velocidad lineal. Este controlador
-se ha inspirado en varias técnicas aportadas por @SeXde y @jamarma para sus respectivas soluciones. 
-Al igual que en el anterior PD, hay que definir un error. En este caso, el error propuesto parte
+se ha inspirado en varias técnicas aportadas por [@SeXde](https://github.com/SeXde) y [jamarma](https://github.com/jamarma) 
+para sus respectivas soluciones. Al igual que en el anterior PD, hay que definir un error. En este caso, el error propuesto parte
 de la velocidad angular. Si tenemos una velocidad angular nula significa que el F1
 se encuentra en el centro de la línea y, por tanto, se puede acelerar lo máximo posible. En el caso contrario,
 una velocidad angular alta indicará que estamos atravesando una curva y se debe reducir la velocidad. Con respecto a las 
 constantes K<sub>p</sub> y K<sub>d</sub> se definieron a 0.7 y 1 respectivamente a través de la estrategia manual.
 
-Por otra parte, se propone una función recíproca [*f(x) = 1 / |X|*] centrada en el cuadrante positivo de los ejes X e Y
+Tras el cálculo del PD, el valor se sustituye en una función recíproca [*f(x) = 1 / |X|*] centrada en el cuadrante positivo de los ejes X e Y
 para obtener:
 - Velocidades muy altas para cuando el error es muy pequeño.
 - Velocidades muy bajas para velocidades angulares muy altas.
-
-Con estos elementos, se calcula PD y se sustituye en la función.
-
-
-Por último, se acota la velocidad máxima. Esto se realiza eligiendo el máximo entre la velocidad del PD y
-una velocidad máxima propuesta. En este caso, dicho máximo se estableció a 8 unidades. Tras la implementación
-de esta lógica, se consiguió un recorrer el circuito en 120 segundos.
-
 
 <div align="center">
     <img src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/3d407670-2015-47f4-8f9e-1093248d3e5f" width="450">
    <div>f(x) = 1 / |X|</div>
 </div> 
+
+
+Por último, se acota la velocidad máxima. Esto se realiza eligiendo el máximo entre la velocidad del PD y
+una velocidad máxima. En este caso, dicho máximo se estableció a 8 unidades. Tras la implementación
+de esta lógica, se consiguió recorrer el circuito en 120 segundos.
+
 

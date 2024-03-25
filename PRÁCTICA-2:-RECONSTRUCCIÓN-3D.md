@@ -1,5 +1,8 @@
 
-![imagen](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/a7101c06-ebb6-4163-a2e3-4ade06ca9de9)
+<div align="center">
+<img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/a7101c06-ebb6-4163-a2e3-4ade06ca9de9">
+</div> 
+
 
 -----
 
@@ -30,7 +33,7 @@ Generalmente, estos puntos pertenecen a los bordes de las figuras o formas
 que hay presente en las imágenes. Existen muchas técnicas para extraerlos, pero
 para este propósito se ha optado por la detección de bordes de Canny: `cv.Canny(img,100,200)`. 
 
-<div>
+<div align="center">
 <img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/cfdb0fbf-f15d-4e77-972c-4c6107f47649">
 <div>Resultado fruto de la aplicación de la detectión de bordes de Canny</div>
 </div> 
@@ -53,7 +56,7 @@ de la imagen derecha. A continuación, se proyecta el punto de interés 3d sobre
 se obtiene sus coordenadas sobre el sistema de la imagen. A partir de estos dos puntos, se puede obtener la ecuación
 de la recta de la epilinea `y = mx + b`, y con él, todos los posibles puntos homólogos.
 
-<div>
+<div align="center">
 <img width="798" alt="imagen" src="https://docs.opencv.org/4.x/epipolar.jpg">
 <div>Representación de la geometría epipolar en un escenario con dos cámaras</div>
 </div> 

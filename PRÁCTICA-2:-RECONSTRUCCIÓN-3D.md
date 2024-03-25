@@ -35,7 +35,7 @@ para este propósito se ha optado por la detección de bordes de Canny: `cv.Cann
 
 <div align="center">
 <img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/cfdb0fbf-f15d-4e77-972c-4c6107f47649">
-<div>Resultado fruto de la aplicación de la detectión de bordes de Canny</div>
+<div><span style="color: skyblue;">Resultado fruto de la aplicación de la detectión de bordes de Canny</span></div>
 </div> 
 
 Por último, como existe una correlación directa entre la cantidad de puntos de interés y el coste computacional, 
@@ -58,7 +58,7 @@ de la recta de la epilinea `y = mx + b`, y con él, todos los posibles puntos ho
 
 <div align="center">
 <img width="798" alt="imagen" src="https://docs.opencv.org/4.x/epipolar.jpg">
-<div>Representación de la geometría epipolar en un escenario con dos cámaras</div>
+<div><span style="color: skyblue;">Representación de la geometría epipolar en un escenario con dos cámaras</span></div>
 </div> 
 
 

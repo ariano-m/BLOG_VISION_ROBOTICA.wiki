@@ -7,3 +7,4 @@ para la asignatura de **visión robótica** del **Máster Universitario en Visi�
 
 # Prácticas
 1. [Follow Line](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/wiki/PR%C3%81CTICA-1:-FOLLOW-LINE)
+2. [Reconstrucción 3D](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/wiki/PR%C3%81CTICA-2:-RECONSTRUCCI%C3%93N-3D)

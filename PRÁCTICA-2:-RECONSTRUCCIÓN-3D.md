@@ -69,7 +69,48 @@ se hace uso de las librería aportadas  por OpenCV: `cv.matchTemplate` y `cv.min
 el proceso de matching, mientras que la segunda función se identifica el punto con mayor correlación respecto al punto de
 interés.
 
+
+<div align="center">
+<img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/ad861d09-9410-40f2-bc2c-da2d49330e9a">
+<div><span style="color: skyblue;">Matching de los puntos de interés</span></div>
+</div> 
+
+
 ## Triangulación y Representación
+Se trata de la última fase del algoritmo de reconstrucción 3D. El objetivo consiste en computar el punto 3D fruto de la intersección entre las proyecciones de los puntos de interés sobre el sistema de referencia de la escena. El primer paso consiste en retroproyectar cada punto de interés de cada sistema imagen a la escena. A partir de aquí, tendríamos 4 puntos sobre el sistema de referencia de la escena:
+- A: Posición de la cámara izquierda
+- B: Posición del punto de interés de la imagen izquierda
+- C: Posición de la cámara derecha
+- D: Posición del punto de interés de la imagen derecha
+
+A partir de estos puntos, se pueden generar un sistema de ecuaciones lineales como se muestra a continuación:
+
+<div align="center">
+
+$`\left(\begin{array}{c}x\\y\\z\end{array}\right) = A + t(B-A) = \left(\begin{array}{c}a_1\\a_2\\a_3\end{array}\right) + t\left(\begin{array}{c}b_1-a_1\\b_2-a_2\\b_3-a_3\end{array}\right),\quad t\in\mathbb{R}`$
+
+$`\left(\begin{array}{c}x\\y\\z\end{array}\right) = C + s(D-C) = \left(\begin{array}{c}c_1\\c_2\\c_3\end{array}\right) + s\left(\begin{array}{c}d_1-c_1\\d_2-c_2\\d_3-c_3\end{array}\right),\quad s\in\mathbb{R}.`$
+
+$`
+\begin{array}{rcl}
+a_1 + t(b_1-a_1) &= c_1 + s(d_1-c_1)\\
+a_2 + t(b_2-a_2) &= c_2 + s(d_2-c_2)\\
+a_3 + t(b_3-a_3) &= c_3 + s(d_3-c_3).
+\end{array}
+`$
+
+<div>
+<span style="color: skyblue;">
+Sistema de ecuaciones inspirado en el usuario 
+<a href="https://math.stackexchange.com/questions/28503/how-to-find-intersection-of-two-lines-in-3d">Arturo Magidin</a>
+</span>
+</div>
+
+</div>
+
+Se resuelve el sistema a través de numpy con `np.linalg.lstsq` y se obtiene el punto 3D fruto de la intersección. Después se proyecta sobre el escenario con `HAL.project3DScene(point3d)`. Por último, una vez se ha realizado este proceso con todos los puntos de interés, se utiliza `GUI.ShowAllPoints(points)` para mostrar todos los puntos proyectados
+
+# Resultados
 
 
 

@@ -72,18 +72,19 @@ interés.
 
 <div align="center">
 <img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/b1a7c41a-c818-451d-adaf-45cfc907f12e">
-<div><span style="color: skyblue;">Matching de los puntos de interés</span></div>
+<div>
+<span style="color: skyblue;">Matching de los puntos de interés.</span>
+<a href="https://youtu.be/zOoYIj35B-U">Vídeo</a>
+</div>
 </div> 
 
 
 <div align="center">
 <img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/a3bb157f-e9b9-4450-8b4a-0943a30f20b5">
-<div><span style="color: skyblue;">Matching de los puntos de interés a través de los kernels creados. Los puntos azules de la imagen derecha se corresponden con los puntos de interés tratados. En la imagen derecha, se dibuja la proyección de la línea proyectada del punto de interés de la imagen izquierda. Lo recuadros negros se tratan de los kernels generados para el proceso del matching.</span></div>
+<div><span style="color: skyblue;">Matching de los puntos de interés a través de los kernels creados. Los puntos azules de la imagen derecha se corresponden con los puntos de interés tratados. En la imagen derecha, se dibuja la proyección de la línea proyectada del punto de interés de la imagen izquierda. Lo recuadros negros se tratan de los kernels generados para el proceso del matching.</span>
+<a href="https://youtu.be/0jq9JAIA7S4">Vídeo</a>
+</div>
 </div> 
-
-
-
-Pulsa sobre la siguiente [![enlace]()](https://youtu.be/pZagpMImcqE) para ver el proceso de matching a tiempo real.
 
 
 ## Triangulación y Representación
@@ -134,8 +135,8 @@ En el proceso de matching, sobre la imagen derecha se recortaba generando una fr
 # Resultados y Conclusiones
 A través de los diferentes algoritmos desarrollados a lo largo de la práctica, se consigue representar la figura, pero con problemas.
 Los principales problemas de la representación es que hay una parte que parece que no se representa bien. Además, parece como que la figura
-se dibuja en el infinito. A pesar de esto, sí se ve cómo la representación es en 3D debido a la distancia entre los puntos.
-[![Vídeo]()](https://youtu.be/pZagpMImcqE)
+se dibuja en el infinito. A pesar de esto, sí se ve cómo la representación es en 3D debido a la distancia entre los puntos:
+[![vídeo 1]()](https://youtu.be/pZagpMImcqE).
 
 
 Imágenes con 3000 y 5000 puntos de interés:

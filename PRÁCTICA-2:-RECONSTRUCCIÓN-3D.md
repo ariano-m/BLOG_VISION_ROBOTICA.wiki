@@ -11,7 +11,7 @@
 En esta nueva práctica, se plantea un problema de reconstrucción 3D 
 a partir de dos imágenes estéreo. La motivación principal de este problema consiste en 
 entender la teoría relacionada con la geometría y la restricción epipolar. En el siguiente [enlace](http://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/3d_reconstruction
-) se encuentra el enunciado de la práctica y el software necesario para desarrollarla.
+), se encuentra el enunciado de la práctica y el software necesario para desarrollarla.
 
 ---
 
@@ -66,14 +66,24 @@ A continuación, se realiza el proceso de matching. Se genera una plantilla toma
 de interés de la imagen izquierda. Por otro lado, teniendo el máximo y el míninimo de la coordenada Y de la epilinea dentro
 del rango de la imagen, se recorta un fragmento para reducir el espacio de búsqueda. A continución, 
 se hace uso de las librería aportadas  por OpenCV: `cv.matchTemplate` y `cv.minMaxLoc`. La primera función permite realizar
-el proceso de matching, mientras que la segunda función se identifica el punto con mayor correlación respecto al punto de
+el proceso de matching, mientras que la segunda función, se identifica el punto con mayor correlación respecto al punto de
 interés.
 
 
 <div align="center">
-<img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/ad861d09-9410-40f2-bc2c-da2d49330e9a">
+<img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/b1a7c41a-c818-451d-adaf-45cfc907f12e">
 <div><span style="color: skyblue;">Matching de los puntos de interés</span></div>
 </div> 
+
+
+<div align="center">
+<img width="798" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/a3bb157f-e9b9-4450-8b4a-0943a30f20b5">
+<div><span style="color: skyblue;">Matching de los puntos de interés a través de los kernels creados. Los puntos azules de la imagen derecha se corresponden con los puntos de interés tratados. En la imagen derecha, se dibuja la proyección de la línea proyectada del punto de interés de la imagen izquierda. Lo recuadros negros se tratan de los kernels generados para el proceso del matching.</span></div>
+</div> 
+
+
+
+Pulsa sobre la siguiente [![enlace]()](https://youtu.be/pZagpMImcqE) para ver el proceso de matching a tiempo real.
 
 
 ## Triangulación y Representación
@@ -110,10 +120,27 @@ Sistema de ecuaciones inspirado en el usuario
 
 Se resuelve el sistema a través de numpy con `np.linalg.lstsq` y se obtiene el punto 3D fruto de la intersección. Después se proyecta sobre el escenario con `HAL.project3DScene(point3d)`. Por último, una vez se ha realizado este proceso con todos los puntos de interés, se utiliza `GUI.ShowAllPoints(points)` para mostrar todos los puntos proyectados
 
-# Resultados
+
+# Actualizaciones
+## Nuevo punto
+En la búsqueda de la epilinea, se propuso dos puntos iniciales: el punto de interés proyectado y el epipolo. Esto puede suponer un problema 
+porque la cámaras no tienen por qué estar simétricas de manera horizontal. Por tanto, se ha buscado un punto nuevo a partir de la proyección
+del punto de interés. Se obtiene a partir de `punto = cámara + (punto_interés - cámara) * t`, donde t es una constante.
+
+## Matching
+En el proceso de matching, sobre la imagen derecha se recortaba generando una franja. Esa lógica se ha sustituido de la siguiente manera. A partir del punto de interés, nos vamos a la otra imagen y generemos 20 puntos a la derecha e izquierda. En esa franja, se supone que el punto homólogo se va a encontrar, por tanto se genera un kernel sobre esos puntos y se va acumulando la confianza. Una vez recorrido todos los puntos, se devuelve aquel punto con mejor confianza. Cabe mencionar que ahora este proceso se realiza sobre un formato basado en HS.
 
 
+# Resultados y Conclusiones
+A través de los diferentes algoritmos desarrollados a lo largo de la práctica, se consigue representar la figura, pero con problemas.
+Los principales problemas de la representación es que hay una parte que parece que no se representa bien. Además, parece como que la figura
+se dibuja en el infinito. A pesar de esto, sí se ve cómo la representación es en 3D debido a la distancia entre los puntos.
+[![Vídeo]()](https://youtu.be/pZagpMImcqE)
 
 
-
-
+Imágenes con 3000 y 5000 puntos de interés:
+<div align="center">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/5602f954-81d5-4e2f-87ab-79d0e41c3dc7">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/7a31c61b-0909-4c8d-9c02-6076a866c7dc">
+<div><span style="color: skyblue;">Reconstrucción 3D. Figuras</span></div>
+</div> 

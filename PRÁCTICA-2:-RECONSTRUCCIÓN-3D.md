@@ -145,3 +145,17 @@ Imágenes con 3000 y 5000 puntos de interés:
 <img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/7a31c61b-0909-4c8d-9c02-6076a866c7dc">
 <div><span style="color: skyblue;">Reconstrucción 3D. Figuras</span></div>
 </div> 
+
+## Actualización
+Se ha mejorado el código con el fin de mejorar los problemas mencionado anteriormente: punto de nubes en el infinito y parte del dibujo sin representar. Este nuevo código introduce la corrección de unos pequeños bugs que afectaban al funcionamiento. Dejo otro [fragmento](https://youtu.be/Q3EfJ6ktP1s) con la nueva algoritmia.
+
+
+<div align="center">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/7a06f1be-518a-4017-9f7a-53c58fffd404">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/deba394d-e7cb-4469-b885-bf25da732af3">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/8f52028d-bba0-4438-92db-bb1b9151b91d">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/5021cd59-f10b-482e-b9ca-c37f53e04849">
+<img width="480" alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/08dd0a90-5e63-40df-9a3a-b4f99ef91178">
+<div><span style="color: skyblue;">Reconstrucción 3D. Figuras</span></div>
+</div> 
+

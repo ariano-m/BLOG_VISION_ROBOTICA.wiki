@@ -62,14 +62,13 @@ emisión.
 A continuación, se muestra el recorrido de la escena a partir del siguiente [vídeo](https://youtu.be/Nr4Ueu4xdpI):
 <div align="center">
 <img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/e18ecd17-28fc-40fc-b941-b85c42130a37">
-</div> 
+</div>
 
 
+## Actualización
+- Trazo del rayo y figura de la cámara
+- [Vídeo](https://youtu.be/xppd6XPe234) con la solución del ejercicio 
 
-
-
-
-
-
-
-
+<div align="center">
+<img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/337310e6-2a12-4d58-adec-de80ae5f5d7b">
+</div>

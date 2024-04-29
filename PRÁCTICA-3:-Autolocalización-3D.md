@@ -72,3 +72,12 @@ A continuación, se muestra el recorrido de la escena a partir del siguiente [v�
 <div align="center">
 <img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/337310e6-2a12-4d58-adec-de80ae5f5d7b">
 </div>
+
+## Actualización 2
+- Estela del movimiento
+- [Vídeo](https://youtu.be/QhDxjDM7vQk)
+
+<div align="center">
+<img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/3eed28a8-79ff-4a3c-8b16-78159b3aad76">
+</div>
+

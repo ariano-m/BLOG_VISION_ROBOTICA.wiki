@@ -19,7 +19,10 @@ La resolución de este problema planteado consta de las siguientes etapas:
 - Centro óptico y orientación. Autolocalización 3D
 
 # Etapas
-Durante esta sección se abordará cómo se ha desarrollado cada paso hasta obtener una solución
+Durante esta sección se abordará cómo se ha desarrollado cada paso hasta obtener una solución. A continuación, se definen las etapas definidas:
+- Calibración cámara
+- Proyección sistema de referencia. PnP
+- Centro óptico y orientación. Autolocalización 3D
 
 ## Calibración cámara
 El primer paso consiste en la calibración de la cámara para poder asociar puntos del espacio 3D a píxeles
@@ -34,7 +37,7 @@ diferentes posiciones y ángulos.
 </div>
 
 Tras obtener un conjunto de puntos 3D y un conjunto de puntos 2D de la imagen, se llama a la función de OpenCV
-`cv2.calibrateCamera()` y se consigue la matriz de calibración: `K`,`R`,`T`. También se obtiene la métrica
+`cv2.calibrateCamera()` y se consigue la matriz de calibración: `K`,`R` y `T`. También, se obtiene la métrica
 `RMS` que mide cómo de buena ha sido la calibración. La calibración para este caso no ha sido del todo buena
 y se ha obtenido un valor de 5.08. 
 
@@ -42,7 +45,7 @@ y se ha obtenido un valor de 5.08.
 ## Proyección sistema de referencia. PnP
 En esta fase, se quiere proyectar el sistema de referencia de la escena sobre la imagen. Este se trata
 de un problema, conocido en inglés, como _Perspective-n-Point_. Se define los ejes de coordenadas del sistema
-de referencia y a través de `cv2.solvePnP(objectPoints, imgPoints, intrinsics, dist_coeffs)`, se obtienen
+de referencia y, a través de `cv2.solvePnP(objectPoints, imgPoints, intrinsics, dist_coeffs)`, se obtienen
 puntos 2D. A continuación, se pueden pintar sobre la imagen y obtener un resultado como el que se muestra abajo:
 
 ![imagen](https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/eab13e45-af53-4768-97d7-80faa64902ad)
@@ -54,7 +57,7 @@ de la fórmula que se muestra abajo, permiten obtener el centro óptico en el es
 
         C = -R.T @ tvec 
 
-A partir de él, se puede pintar sobre un gráfico 3D. Asismismo, como por cada fotograma 
+A partir de él, se puede pintar sobre un gráfico 3D. Asimismo, como por cada fotograma 
 se obtiene una posición, se puede dibujar la trayectoria de la cámara durante una grabación o
 emisión.
 
@@ -66,16 +69,15 @@ A continuación, se muestra el recorrido de la escena a partir del siguiente [v�
 
 
 ## Actualización
-- Trazo del rayo y figura de la cámara
-- [Vídeo](https://youtu.be/xppd6XPe234) con la solución del ejercicio 
+- Trazo del rayo y figura de la cámara. Vídeo en el siguiente [enlace](https://youtu.be/xppd6XPe234).
 
 <div align="center">
 <img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/337310e6-2a12-4d58-adec-de80ae5f5d7b">
 </div>
 
 ## Actualización 2
-- Estela del movimiento
-- [Vídeo](https://youtu.be/QhDxjDM7vQk)
+Estela del movimiento. Vídeo en el siguiente [enlace](https://youtu.be/QhDxjDM7vQk).
+
 
 <div align="center">
 <img alt="imagen" src="https://github.com/ariano-m/BLOG_VISION_ROBOTICA/assets/35432675/3eed28a8-79ff-4a3c-8b16-78159b3aad76">
